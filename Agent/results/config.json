@@ -1,0 +1,47 @@
+{
+  "backend": "ollama",
+  "model": "llama3.2:1b",
+  "seeds": 30,
+  "seed_start": 1,
+  "models": [
+    "schelling",
+    "wolf_sheep",
+    "bounded_confidence"
+  ],
+  "design": "paired seeds; one tick/interaction batch per seed; compact Python ABM implementations",
+  "temperature": 0,
+  "num_predict": 64,
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 2024,
+  "agent_roles": [
+    {
+      "role": "Runner",
+      "goal": "Execute paired rule-based and LLM-assisted ABM simulations under identical random seeds.",
+      "task": "Run 30 paired seeds across Schelling, Wolf-Sheep, and Bounded-Confidence models and store run-level records.",
+      "tools": [
+        "Python ABM Simulator",
+        "Local Ollama REST API",
+        "Regex Decision Parser + Rule Fallback"
+      ]
+    },
+    {
+      "role": "Analyst",
+      "goal": "Compute deterministic paired statistics, effect sizes, significance tests, and cost/reliability metrics.",
+      "task": "Aggregate run-level CSV records into paired differences, bootstrap CIs, KS/Wilcoxon/t tests, and cost ratios.",
+      "tools": [
+        "Python Statistics",
+        "SciPy Hypothesis Tests (KS, Wilcoxon, Paired t)",
+        "Percentile Bootstrap"
+      ]
+    },
+    {
+      "role": "Reporter",
+      "goal": "Generate clear, auditable text summaries, tables, and visual artifacts strictly from Analyst outputs.",
+      "task": "Produce report.txt and supply verified metrics to the figure and summary table generators.",
+      "tools": [
+        "Deterministic Report Formatter",
+        "Matplotlib Figure Builder"
+      ]
+    }
+  ]
+}
